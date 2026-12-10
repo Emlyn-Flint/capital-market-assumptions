@@ -29,10 +29,23 @@ Returns are shown from the point of view of a USD investor:
 
 Where a report gives its own USD figure on this convention, that figure is used. Where it gives only a local-currency or differently hedged figure, Peresec converted it by interest-rate parity: USD return = published return + (USD cash rate - local cash rate), applied to each country or regional component before averaging, using the cash rates in the same report. Reports with no usable cash rates are left as published and marked as such. Only returns are converted. Volatilities and correlations are as published, so for converted lines they reflect local-currency risk.
 
+### Currency basis of non-US bonds
+
+Institutions publish non-US and global bonds on different bases, so each of these views is tagged in `currency_basis`:
+
+- *hedged*: the report gives the view hedged to USD. Where a report publishes both a hedged and an unhedged line, the hedged line is used.
+- *converted (hedged equivalent)*: converted from local currency by interest-rate parity, as above.
+- *unhedged*: the report gives only an unhedged USD figure.
+- *unhedged (inferred)*: the report does not say, but a government or aggregate bond volatility of 7.5% or more is treated as unhedged. Stated hedged views of these assets sit at 3.1% to 7.1%, and stated unhedged views at 6.4% to 13.2%. No inference is made for credit, high yield or inflation-linked bonds.
+- *local currency*: published in a non-USD currency and left as published.
+- *not stated*: the report does not say, and no inference is made.
+
+All values are kept in `cma_2024_2026.csv`. In the web summary and in `consensus_summary.csv`, the volatilities and correlations of views tagged *unhedged*, *unhedged (inferred)* or *local currency* are left out, because currency risk dominates them; their returns are used. Filter on `currency_basis` to make a different choice.
+
 ## Files
 
 - `data/cma_2024_2026.csv`: the full dataset, one row per view.
-  Columns: `edition`, `asset_class_1`, `asset_1`, `asset_class_2`, `asset_2`, `institution`, `statistic` (`Return`, `Standard Deviation` or `Correlation`), `forecast` (a decimal: 0.065 is 6.5%). `asset_class_2` and `asset_2` are filled only for correlations, which are stored in both directions with the diagonal.
+  Columns: `edition`, `asset_class_1`, `asset_1`, `asset_class_2`, `asset_2`, `institution`, `statistic` (`Return`, `Standard Deviation` or `Correlation`), `forecast` (a decimal: 0.065 is 6.5%), `currency_basis` (for non-US and global bond views only; see below). `asset_class_2` and `asset_2` are filled only for correlations, which are stored in both directions with the diagonal.
 - `data/basis_by_institution.csv`: for each institution and edition, the report title and date, horizon, currency, return basis, and where the views depart from the intended CMA basis.
 - `data/consensus_summary.csv`: for each edition, asset and statistic, the median, mean, number of views, range and middle half, and the change in the median on the prior edition.
 - `data/consensus_correlation_core_2026.csv` and `..._2025.csv`: the consensus (median) correlation matrix for the 11 core assets, adjusted where needed to be a valid correlation matrix, the building blocks of a global balanced fund: US Large Cap, Developed Markets Ex US, Emerging Markets, US Government, US Inv. Grade Corporate, US High Yield, US TIPS, Emerging Markets Govt (Hard), US Cash, REITS and Commodities.

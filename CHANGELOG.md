@@ -20,3 +20,10 @@
 - `consensus_correlation_core_2025.csv`: each cell is now the median across institutions, counting each institution once per pair. Two cells change (Developed Markets Ex US with US Cash and with US Large Cap).
 - `basis_by_institution.csv`: the State Street note wrongly said its cash was converted to USD; its non-US assets, including ex-US cash, are in local currency.
 - The currency notes now state that only returns are converted; volatilities and correlations are as published.
+
+## Bonds hedged to USD (December 2026)
+
+- All 353 non-US and global bond views were checked against their reports for currency basis, and the result is a new `currency_basis` column in `cma_2024_2026.csv`.
+- Where a report publishes a hedged line next to the unhedged one held, the hedged line is now used: JP Morgan 2024 to 2026 (Developed Markets Ex US Govt. and Global Government, with their 2025 and 2026 correlations), Verus 2024 to 2026 (Developed Markets Ex US Govt.; Global Inv. Grade Corporate 2024) and Nasdaq eVestment 2026 (Developed Markets Ex US Govt.).
+- Verus Developed Markets Ex US equity now uses Verus's USD forecast (including its currency adjustment), not the pre-currency figure.
+- Volatilities and correlations of unhedged and local-currency bond views are kept in the data but left out of `consensus_summary.csv` and the web summary.
